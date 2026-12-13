@@ -162,7 +162,6 @@ Open `code/matlab/align_tilt_series.m` in MATLAB with the `toreal-kormilina` too
 ## References
 
 - Gilbert, P. (1972). “Iterative methods for the three-dimensional reconstruction of an object from projections.” *Journal of Theoretical Biology*, 36, 105–117.
-- *3D Characterization in Materials Science, SoSe 2026, Lecture 10: Reconstruction Techniques* (user-provided course PDF, dated 2026-07-14). Consult the original lecture material for its notation and course-specific derivation.
 - Supplied source scripts: `SIRT.txt` and `E2_aligntiltserieswith projection.txt` from the project materials; repository copies are in `code/`.
 
 
