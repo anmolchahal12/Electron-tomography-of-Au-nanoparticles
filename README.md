@@ -59,9 +59,9 @@ The figures are written to `results/tomography/figures/`. They are visual summar
 
 In the ideal parallel-beam model, each detector pixel measures an integral of the object along one ray. For a 3D scalar density/contrast field $f(\mathbf r)$, the projection at orientation $\theta$ is
 
-$
+$$
 p_\theta(u,v) = (\mathcal R f)(\theta,u,v) = \int_{-\infty}^{\infty} f\!\left(\mathbf r_\theta(u,v)+t\,\mathbf d_\theta\right)\,dt,
-$
+$$
 
 where $\mathbf d_\theta$ is the beam direction and $(u,v)$ parameterize detector position. The Radon transform $\mathcal R$ maps a 3D object to all its line-integral projections. Electron tomography samples only a finite set of angles, so the inverse problem is incomplete and noisy. Tilt-axis errors, residual drift, limited angular range, and detector noise all affect the result.
 
@@ -71,9 +71,9 @@ For HAADF-STEM, the line-integral model is an approximation: the signal is also 
 
 After discretizing the volume into $n$ voxels and the tilt series into $m$ detector measurements, the forward model is
 
-$
+$$
 \mathbf b = A\mathbf x + \boldsymbol\epsilon.
-$
+$$
 
 Here $\mathbf x\in\mathbb R^n$ contains unknown voxel values, $\mathbf b\in\mathbb R^m$ contains measured projection values, $A\in\mathbb R^{m\times n}$ is the projection (system) matrix, and $\boldsymbol\epsilon$ represents noise and modeling error. An element $a_{ij}$ describes how much voxel $j$ contributes to ray measurement $i$. Reconstruction seeks a volume whose simulated projections agree with the acquired data.
 
@@ -81,21 +81,21 @@ Here $\mathbf x\in\mathbb R^n$ contains unknown voxel values, $\mathbf b\in\math
 
 The equations below are written as display mathematics and should render as formatted equations on GitHub. SIRT starts from an initial estimate $\mathbf x^{(0)}$ and repeatedly compares the measured projections with projections predicted by the current estimate. Let the forward-projection residual at iteration $k$ be
 
-$
+$$
 \mathbf r^{(k)} = \mathbf b - A\mathbf x^{(k)}.
-$
+$$
 
 A common row- and column-normalized additive SIRT update (the form associated with Gilbert's iterative reconstruction treatment) is
 
-$
+$$
 \mathbf x^{(k+1)} = \mathbf x^{(k)} + \lambda C A^{\mathsf T} R\left(\mathbf b-A\mathbf x^{(k)}\right),
-$
+$$
 
 where $\lambda$ is a relaxation factor, $R=\operatorname{diag}(1/r_i)$, $C=\operatorname{diag}(1/c_j)$, $r_i=\sum_j a_{ij}$, and $c_j=\sum_i a_{ij}$. Zero-sum rows/columns are omitted or handled with zero inverse weights. Component-wise,
 
-$
+$$
 x_j^{(k+1)} = x_j^{(k)} + \frac{\lambda}{c_j}\sum_i \frac{a_{ij}}{r_i}\left(b_i-\sum_\ell a_{i\ell}x_\ell^{(k)}\right).
-$
+$$
 
 The steps in one iteration are:
 
